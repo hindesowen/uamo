@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>uamo — New York Director-Led Production Company</title>
+  <meta name="description" content="uamo is a New York director-led production company and artist-first collective founded by Owen Hindes. Making, funding, acquiring, and distributing films, hosting in-person screenings, printing and publishing books, and limited artist releases.">
+  <meta name="keywords" content="uamo, Owen Hindes, New York production company, director-led production company, A Proper Picture, Red Box, All Screens For Another">
+  <meta name="author" content="Owen Hindes">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://uamostudios.online/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="uamo">
+  <meta property="og:title" content="uamo — New York Director-Led Production Company">
+  <meta property="og:description" content="A New York director-led production company founded by Owen Hindes.">
+  <meta property="og:url" content="https://uamostudios.online/">
+  <meta property="og:image" content="https://uamostudios.online/assets/films/a-proper-picture-1.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="uamo — New York Director-Led Production Company">
+  <meta name="twitter:description" content="A New York director-led production company founded by Owen Hindes.">
+  <meta name="twitter:image" content="https://uamostudios.online/assets/films/a-proper-picture-1.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://uamostudios.online/#organization",
+        "name": "uamo",
+        "url": "https://uamostudios.online/",
+        "description": "We're uamo — a New York director-led production company. Built for collaboration and partnership.",
+        "founder": {
+          "@type": "Person",
+          "name": "Owen Hindes",
+          "url": "https://www.owenhindes.com",
+          "sameAs": [
+            "https://www.owenhindes.com",
+            "https://instagram.com/owen.hindes",
+            "https://www.imdb.com/name/nm14018295/"
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://uamostudios.online/#website",
+        "name": "uamo",
+        "url": "https://uamostudios.online/",
+        "publisher": {
+          "@id": "https://uamostudios.online/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="page-home" data-page="home">
+  <!-- Compact Centered uamo Pill -> Expands Horizontally on Hover -->
+  <header class="top-header-wrap">
+    <nav class="top-header" aria-label="Primary navigation">
+      <div class="header-group">
+        <a href="./index.html" class="header-link" aria-current="page">HOME</a>
+        <a href="./shop.html" class="header-link">SHOP</a>
+      </div>
+      <a href="./index.html" class="header-logo" aria-label="uamo home">uamo</a>
+      <div class="header-group">
+        <a href="./films.html" class="header-link">ALL FILMS</a>
+        <a href="./about.html" class="header-link">ABOUT</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="stage">
+    <!-- Full-Bleed Undimmed Film Stills -->
+    <div id="slides-viewport" class="slides-viewport" aria-live="polite"></div>
+
+    <!-- Huge Film Title (Clickable to open dedicated film page) -->
+    <div class="hero-title-layer">
+      <div id="film-title-block" class="film-title-block">
+        <a id="film-title-link" href="./film.html?film=a-proper-picture" class="film-title-link">
+          <h1 id="film-title" class="film-title">A PROPER PICTURE</h1>
+        </a>
+        <div id="film-year" class="film-year">2026</div>
+      </div>
+    </div>
+
+    <!-- Dynamic Pagination Circles -->
+    <div class="pagination-bar" role="navigation" aria-label="Film selector">
+      <div id="pagination-dots" class="pagination-dots"></div>
+    </div>
+
+    <!-- Bottom Film Cycle Progress Bar -->
+    <div class="cycle-progress-track" aria-hidden="true">
+      <div id="cycle-progress-fill" class="cycle-progress-fill"></div>
+    </div>
+  </main>
+
+  <script src="./assets/js/gsap.min.js"></script>
+  <script src="./js/films.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
