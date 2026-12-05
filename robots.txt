@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://uamostudios.online/sitemap.xml
+Sitemap: https://uamostudio.online/sitemap.xml
