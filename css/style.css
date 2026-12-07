@@ -172,7 +172,7 @@ body.page-white .custom-cursor,
    ========================================================================== */
 .top-header-wrap {
   position: fixed;
-  top: clamp(0.5rem, 1vw, 0.8rem);
+  top: clamp(0.85rem, 1.5vw, 1.25rem);
   left: var(--gutter);
   right: var(--gutter);
   z-index: 60;
@@ -183,20 +183,18 @@ body.page-white .custom-cursor,
 
 .top-header {
   pointer-events: auto;
-  width: 112px;
+  width: 100%;
   max-width: 100%;
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  padding: 0.36rem 0.9rem;
+  padding: 0.38rem clamp(0.9rem, 2vw, 1.5rem);
   border-radius: 3px;
   background-color: var(--film-color);
   color: #000000;
   border: 1px solid transparent;
   transition:
-    width 0.62s var(--ease-out),
-    padding 0.62s var(--ease-out),
     background-color 0.55s var(--ease-out),
     border-color 0.4s ease;
 }
@@ -207,14 +205,6 @@ body.page-white .top-header {
   border: 1px solid #3c3c3c;
 }
 
-/* Expand horizontally on cursor hover, keyboard focus, or touch toggle */
-.top-header:hover,
-.top-header:focus-within,
-.top-header.is-expanded {
-  width: 100%;
-  padding: 0.36rem clamp(0.9rem, 2vw, 1.5rem);
-}
-
 .header-group {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -222,27 +212,9 @@ body.page-white .top-header {
   justify-items: center;
   overflow: hidden;
   white-space: nowrap;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(2px);
-  transition:
-    opacity 0.25s ease,
-    transform 0.45s var(--ease-out),
-    visibility 0s linear 0.25s;
-}
-
-.top-header:hover .header-group,
-.top-header:focus-within .header-group,
-.top-header.is-expanded .header-group {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateY(0);
-  transition:
-    opacity 0.28s ease 0.14s,
-    transform 0.45s var(--ease-out) 0.14s,
-    visibility 0s linear 0s;
 }
 
 .header-link {

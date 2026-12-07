@@ -12,7 +12,12 @@
 
   const films = window.UAMO_FILMS || [];
   const page = document.body.getAttribute("data-page") || "home";
+  const base = document.body.getAttribute("data-base") || ".";
   const SLIDE_DURATION_MS = 8500;
+
+  function assetUrl(src) {
+    return src && src.startsWith("./") ? `${base}/${src.slice(2)}` : src;
+  }
 
   /* ------------------------------------------------------------------------
      1. Custom Dot Cursor
@@ -192,7 +197,7 @@
       document.documentElement.style.setProperty("--film-color", film.color);
       if (titleEl) titleEl.textContent = film.title;
       if (yearEl) yearEl.textContent = film.year;
-      if (titleLink) titleLink.href = `./film.html?film=${encodeURIComponent(film.slug)}`;
+      if (titleLink) titleLink.href = `./films/${encodeURIComponent(film.slug)}/`;
     }
 
     function updateDots(activeIdx) {
@@ -332,10 +337,10 @@
       films.forEach((film) => {
         const card = document.createElement("a");
         card.className = "film-card";
-        card.href = `./film.html?film=${encodeURIComponent(film.slug)}`;
+        card.href = `./${encodeURIComponent(film.slug)}/`;
         card.innerHTML = `
           <div class="film-card-frame">
-            <img src="${film.stills[0]}" alt="${film.title} (${film.year})" loading="lazy">
+            <img src="${assetUrl(film.stills[0])}" alt="${film.title} (${film.year})" loading="lazy">
           </div>
           <div class="film-card-meta">
             <span class="film-card-title">${film.title}</span>
@@ -348,11 +353,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. DEDICATED FILM PAGE (film.html?film=<slug>)
+     6. DEDICATED FILM PAGE (/films/<slug>/ or film.html?film=<slug>)
      ------------------------------------------------------------------------ */
   if (page === "film" && films.length) {
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get("film");
+    const slug = document.body.getAttribute("data-film-slug") || params.get("film");
     const film = films.find((f) => f.slug === slug) || films[0];
 
     document.title = `${film.title} — uamo`;
@@ -373,7 +378,7 @@
     const trailerBtn = document.getElementById("film-trailer-btn");
 
     if (heroImg) {
-      heroImg.src = film.stills[0];
+      heroImg.src = assetUrl(film.stills[0]);
       heroImg.alt = `${film.title} (${film.year})`;
       heroImg.style.objectPosition = film.stillPos || "50% 50%";
     }
@@ -399,7 +404,7 @@
         const frame = document.createElement("div");
         frame.className = "film-still-frame";
         const img = document.createElement("img");
-        img.src = src;
+        img.src = assetUrl(src);
         img.alt = `${film.title} still ${i + 1}`;
         img.loading = "lazy";
         frame.appendChild(img);
